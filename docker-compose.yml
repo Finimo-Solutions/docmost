@@ -5,15 +5,16 @@ services:
       - db
       - redis
     environment:
-      APP_URL: 'http://localhost:3000'
+      APP_URL: 'https://kb.nxipay.com'
       APP_SECRET: 'REPLACE_WITH_LONG_SECRET'
       DATABASE_URL: 'postgresql://docmost:STRONG_DB_PASSWORD@db:5432/docmost'
       REDIS_URL: 'redis://redis:6379'
     ports:
-      - "3000:3000"
+      - "3210:3000"
     restart: unless-stopped
     volumes:
       - docmost:/app/data/storage
+    init: true
 
   db:
     image: postgres:18
@@ -24,6 +25,7 @@ services:
     restart: unless-stopped
     volumes:
       - db_data:/var/lib/postgresql
+    init: true
 
   redis:
     image: redis:8
@@ -31,6 +33,7 @@ services:
     restart: unless-stopped
     volumes:
       - redis_data:/data
+    init: true
 
 volumes:
   docmost:
