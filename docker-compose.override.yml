@@ -1,0 +1,12 @@
+# CuraIQ Docmost fork — build from source (our OIDC module) + wire SSO env.
+# Reversible: `docker compose -f docker-compose.yml up -d` (without this override)
+# reverts to the stock docmost/docmost:latest image.
+services:
+  docmost:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: curaiq-docmost:d485
+    env_file:
+      - ./curaiq-oidc.env
+    init: true
